@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>BLH QUIZ RUMBLE — Barangay Learning Hub</title>
+<meta property="og:title" content="BLH Quiz Rumble — Barangay Learning Hub Challenge">
+<meta property="og:description" content="Test your knowledge! Join learners across Barangay Learning Hubs — play the BLH Quiz Rumble now.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--blue:#1e6fe1;--deep:#0b3a66;--teal:#0ea5a4;--gold:#ffd24d;--muted:#475569}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;color:#04263a}
+body{padding:18px;background:linear-gradient(135deg,#6fb4ff 0%, #ffd965 100%);background-size:400% 400%;animation:bgmove 20s ease infinite}
+@keyframes bgmove{0%{background-position:0% 0%}50%{background-position:100% 100%}100%{background-position:0% 0%}}
+.container{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 420px;gap:18px;align-items:start}
+@media(max-width:980px){.container{grid-template-columns:1fr;padding:12px} .leaderboard{order:2}}
+.glass-card{backdrop-filter: blur(6px); background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(255,255,255,0.78)); border-radius:14px; padding:16px; box-shadow:0 12px 40px rgba(2,6,23,0.12)}
+.top-logos{display:flex;gap:12px;justify-content:center;align-items:center;margin-bottom:10px}
+.top-logos img{height:64px;border-radius:8px;box-shadow:0 6px 18px rgba(2,6,23,0.06)}
+h1{margin:0;font-size:20px;display:flex;align-items:center;gap:10px}
+.tagline{color:var(--muted);margin:6px 0 12px}
+.nameInput{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.nameInput input, select{padding:10px;border-radius:10px;border:1px solid rgba(4,38,58,0.06);min-width:180px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{background:var(--blue);color:#fff;border:0;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:700;box-shadow:0 8px 20px rgba(30,111,225,0.14)}
+.btn.secondary{background:transparent;color:var(--muted);border:1px solid rgba(4,38,58,0.06)}
+.banner{background:linear-gradient(90deg,#e6f7f4,#fff7e6);padding:8px;border-radius:8px;margin-bottom:8px;color:#044e4e;font-weight:700}
+.questions{margin-top:10px}
+.q{background:rgba(255,255,255,0.98);padding:12px;border-radius:12px;margin-bottom:12px;border-left:6px solid rgba(30,111,225,0.12)}
+label.option{display:block;padding:10px;border-radius:8px;margin:6px 0;cursor:pointer;border:1px solid transparent}
+.timer{background:rgba(250,250,250,0.9);padding:6px 10px;border-radius:8px;font-weight:700;display:inline-block}
+.leaderboard{width:100%}
+.lb-header{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:linear-gradient(90deg,var(--blue),var(--teal));color:#fff}
+.table-wrap{margin-top:12px;background:rgba(255,255,255,0.86);border-radius:12px;padding:10px;max-height:68vh;overflow:auto}
+table.leader{width:100%;border-collapse:collapse}
+table.leader thead th{position:sticky;top:0;background:transparent;padding:10px;text-align:left;font-size:13px;color:#05305a}
+table.leader tbody td{padding:12px;border-bottom:1px solid rgba(2,6,23,0.04);vertical-align:middle}
+.rank{width:56px;font-weight:800;color:var(--deep)}
+.namecell{min-width:150px;font-weight:800}
+.barangay{color:var(--teal);font-weight:700}
+.scorecell{width:84px;text-align:right}
+.score-badge{display:inline-block;padding:8px 12px;border-radius:999px;background:linear-gradient(180deg,#ffd84d,#f7c41a);color:#05305a;font-weight:800;box-shadow:0 6px 14px rgba(0,0,0,0.06)}
+.qr-floating{position:fixed;right:18px;bottom:18px;z-index:9999}
+.qr-btn{width:64px;height:64px;border-radius:999px;background:linear-gradient(180deg,var(--blue),#2fa0ff);border:4px solid #ffd24d;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;box-shadow:0 12px 30px rgba(15,57,99,0.2);cursor:pointer}
+.qr-label{position:absolute;right:86px;bottom:24px;background:linear-gradient(90deg,#ffffff, rgba(255,255,255,0.92));padding:8px 12px;border-radius:8px;border:1px solid rgba(4,38,58,0.06);box-shadow:0 8px 30px rgba(2,6,23,0.12);display:none;align-items:center;gap:10px}
+.qr-panel{position:fixed;right:18px;bottom:94px;z-index:9999;display:none;width:320px;padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.96), rgba(255,255,255,0.92));box-shadow:0 20px 50px rgba(2,6,23,0.2);backdrop-filter: blur(6px);text-align:center}
+.qr-panel h4{margin:6px 0 8px;font-size:15px;color:var(--deep)}
+.qr-panel canvas{display:block;margin:6px auto;border-radius:8px}
+.qr-close{position:absolute;right:8px;top:8px;background:transparent;border:0;font-size:16px;cursor:pointer}
+.small{font-size:13px;color:var(--muted)}
+.footer{margin-top:18px;color:var(--muted);font-size:13px;text-align:center}
+.view-leader{margin-left:8px;background:transparent;border:0;color:var(--deep);font-weight:800;cursor:pointer}
+.badge{background:#fff;padding:6px 8px;border-radius:8px;border:1px solid rgba(4,38,58,0.04);font-weight:700}
+</style>
+</head>
+<body>
+
+  <!-- top logos -->
+  <div class="top-logos">
+    <img src="565183506_1381191610281030_4013573403744128603_n-removebg-preview.png" alt="Balanga Mapagkalinga logo">
+    <img src="BLH_logo-removebg-preview.png" alt="Barangay Learning Hub logo">
+  </div>
+
+  <div class="container">
+    <!-- Main -->
+    <main class="glass-card" style="min-height:520px">
+      <h1>🎯 BLH Quiz Rumble <small style="font-size:12px;color:var(--muted)">— Barangay Learning Hub Challenge</small></h1>
+      <div class="tagline">Empowering Learners Across Barangay Learning Hubs</div>
+
+      <div style="margin-bottom:12px;font-weight:600">
+        <strong>Barangay Learning Hub • City of Balanga Mapagkalinga Initiative</strong> 💙💛<br>
+        A fun and educational quiz game for students of the Barangay Learning Hubs in Balanga City!<br>
+        Test your knowledge, earn points, and see your name on the <strong>Real-Time Leaderboard</strong>.
+      </div>
+
+      <div class="nameInput">
+        <label for="playerName">Name:</label>
+        <input id="playerName" type="text" placeholder="e.g. Juan Dela Cruz" />
+        <button id="saveNameBtn" class="btn secondary">Save Name</button>
+      </div>
+
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap">
+        <div class="small" style="min-width:60px;">Location:</div>
+        <button id="detectBtn" class="btn secondary">Auto-detect via GPS</button>
+        <div class="small">or</div>
+        <select id="destination">
+          <option value="">Select BLH Location</option>
+          <option value="14.67429,120.51096">BLH Bagong Silang</option>
+          <option value="14.67948,120.54523">BLH Bagumbayan</option>
+          <option value="14.62925,120.4685">BLH Cabog-Cabog</option>
+          <option value="14.68406,120.52203">BLH Camacho</option>
+          <option value="14.67476,120.54051">BLH Cataning</option>
+          <option value="14.66362,120.53878">BLH Central</option>
+          <option value="14.666249425991182,120.52085527551395">BLH COB Housing</option>
+          <option value="14.67309911069562,120.54270247643852">BLH Cupang North</option>
+          <option value="14.66744,120.5437">BLH Cupang Proper</option>
+          <option value="14.67106,120.54333">BLH Cupang West</option>
+          <option value="14.67785,120.44728">BLH Dangcol</option>
+          <option value="14.68351,120.54339">BLH DFS</option>
+          <option value="14.68055,120.53699">BLH Ibayo</option>
+          <option value="14.68382,120.53882">BLH Malabia</option>
+          <option value="14.68825,120.55035">BLH Pto. Rivas Lote</option>
+          <option value="14.69246,120.55751">BLH Pto Rivas Ibaba</option>
+          <option value="14.691108490104202,120.55664853687337">BLH Pto Rivas Itaas</option>
+          <option value="14.675921982516138,120.5362406624673">BLH San Jose</option>
+          <option value="14.682999667459317,120.54742498800228">BLH Talisay</option>
+          <option value="14.67945,120.53453">BLH Tenejero</option>
+          <option value="14.69207,120.56001">BLH Tortugas</option>
+          <option value="14.69474,120.53785">BLH Tuyo</option>
+        </select>
+        <div id="chosenLoc" style="margin-left:8px;color:var(--muted)"></div>
+      </div>
+
+      <div id="locationBanner" class="banner" style="display:none">Now playing at <span id="bannerText"></span></div>
+
+      <div class="meta" style="display:flex;gap:12px;align-items:center">
+        <div>Questions: <strong>10 (random from 100)</strong></div>
+        <div class="timer">Time per Q: <strong id="timePerQ">10s</strong></div>
+      </div>
+
+      <div style="margin-top:12px">
+        <button id="startBtn" class="btn" disabled>Start Quiz</button>
+        <button id="viewLeader" class="view-leader">📊 View Leaderboard</button>
+      </div>
+
+      <div id="quiz" class="questions" style="margin-top:12px"></div>
+
+      <div class="controls" style="margin-top:12px">
+        <button id="nextBtn" class="btn secondary" style="display:none">Next</button>
+        <button id="submitBtn" class="btn secondary" style="display:none">Submit Early</button>
+        <button id="resetBtn" class="btn secondary">Reset All</button>
+        <button id="shareBtn" class="btn secondary" style="display:none">Share on Facebook</button>
+        <button id="qrBtnMain" class="btn secondary" style="display:none">Show QR</button>
+      </div>
+
+      <div id="progress" style="margin-top:12px;color:var(--muted)"></div>
+      <div id="result" class="glass-card" style="display:none;margin-top:12px;padding:12px;"></div>
+
+      <div class="footer">Barangay Learning Hub • City of Balanga Mapagkalinga Initiative</div>
+    </main>
+
+    <!-- Leaderboard -->
+    <aside class="leaderboard glass-card" aria-live="polite" id="leaderboardSection">
+      <div class="lb-header">
+        <div style="font-size:28px">🏆</div>
+        <div>
+          <div style="font-weight:800;font-size:16px">Top Learners of Barangay Learning Hub</div>
+          <div style="font-size:13px;opacity:0.9">Real-time shared leaderboard — all players</div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap">
+        <button id="clearLocal" class="btn secondary">Clear Local</button>
+        <button id="exportCsv" class="btn secondary">Export Local CSV</button>
+        <div style="flex:1"></div>
+        <div style="font-size:13px;color:var(--muted)">Realtime via Firestore</div>
+      </div>
+
+      <div class="table-wrap" style="margin-top:10px">
+        <table class="leader" id="leaderboard-table" aria-describedby="leaderboardDescription">
+          <thead>
+            <tr>
+              <th class="rank">Rank</th>
+              <th class="namecell">Name</th>
+              <th class="barangay">Barangay</th>
+              <th class="scorecell">Score</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-body"></tbody>
+        </table>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Floating QR -->
+  <div class="qr-floating" aria-hidden="false">
+    <div class="qr-label" id="qrLabel">
+      <div style="display:flex;align-items:center;gap:8px">
+        <div style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:linear-gradient(90deg,var(--blue),#2fa0ff);color:#fff;font-weight:800">BLH</div>
+        <div style="text-align:left">
+          <div style="font-weight:800;color:var(--deep)">Scan to Play</div>
+          <div style="font-size:12px;color:var(--muted)">BLH Quiz Rumble • Barangay Learning Hub</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qr-btn" id="qrBtn" title="Scan to Play">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="3" y="3" width="6" height="6" fill="#fff"/>
+        <rect x="15" y="3" width="6" height="6" fill="#fff"/>
+        <rect x="3" y="15" width="6" height="6" fill="#fff"/>
+        <rect x="10" y="10" width="4" height="4" fill="#fff"/>
+      </svg>
+    </div>
+
+    <div class="qr-panel" id="qrPanel" role="dialog" aria-hidden="true">
+      <button class="qr-close" id="qrClose" aria-label="Close">✕</button>
+      <h4>Scan to Play BLH Quiz Rumble 💙💛</h4>
+      <canvas id="qrCanvas" width="260" height="260"></canvas>
+      <div style="margin-top:8px;font-size:13px;color:var(--muted)">📱 Scan this to join your Barangay Learning Hub Quiz!</div>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:10px">
+        <img src="BLH_logo-removebg-preview.png" alt="BLH" style="height:40px;border-radius:6px">
+        <img src="565183506_1381191610281030_4013573403744128603_n-removebg-preview.png" alt="City" style="height:40px;border-radius:6px">
+      </div>
+      <div style="margin-top:6px"><small class="small">https://juju-maker071982.github.io/BLH-QUIZ-RUMBLE/BLH-QUIZ-RUMBLE-v1.html</small></div>
+    </div>
+  </div>
+
+<!-- Firebase modular -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+  import { 
+    getFirestore, collection, addDoc, query, orderBy, limit, onSnapshot, serverTimestamp 
+  } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+  // ---------- FIREBASE CONFIG ----------
+  const firebaseConfig = {
+    apiKey: "AIzaSyCWiPSKoBLJi8RtcEz0RB5zA-r8tpDLA2c",
+    authDomain: "quiz-rumble-blh.firebaseapp.com",
+    projectId: "quiz-rumble-blh",
+    storageBucket: "quiz-rumble-blh.firebasestorage.app",
+    messagingSenderId: "386567866571",
+    appId: "1:386567866571:web:0181499cc12e1e0f51334e"
+  };
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // ---------- QUESTIONS (100) ----------
+  const QUESTION_POOL = [
+    {"subject":"Filipino","q":"Ano ang ibig sabihin ng 'malikhain'?","options":["Mapag-isa","Maparaan","Mabagal","Masipag"],"answer":1},
+    {"subject":"Science","q":"Ano ang pinakamaliit na yunit ng buhay?","options":["Atom","Molecule","Cell","Organ"],"answer":2},
+    {"subject":"Math","q":"Ano ang 12 × 8?","options":["96","98","108","86"],"answer":0},
+    {"subject":"English","q":"What's a synonym of 'happy'?","options":["Sad","Angry","Joyful","Tired"],"answer":2},
+    {"subject":"AP","q":"Sino ang lider ng Katipunan?","options":["Jose Rizal","Andres Bonifacio","Emilio Aguinaldo","Apolinario Mabini"],"answer":1},
+    {"subject":"Values","q":"Ano ang tamang gawin kapag may nahulog na gamit ang kaklase?","options":["Tawanan","Tulungan siya","Balewalain","Umuwi"],"answer":1},
+    {"subject":"MAPEH","q":"Alin ang halimbawa ng aerobic exercise?","options":["Pag-upo","Paglalakad","Kumain","Matulog"],"answer":1},
+    {"subject":"Science","q":"Anong planeta ang pinakamalapit sa araw?","options":["Venus","Mercury","Mars","Earth"],"answer":1},
+    {"subject":"Math","q":"Perimeter ng square na may side 5cm?","options":["10cm","15cm","20cm","25cm"],"answer":2},
+    {"subject":"Filipino","q":"Ano ang kasingkahulugan ng 'marikit'?","options":["Pangit","Maganda","Mabaho","Mabilis"],"answer":1},
+    {"subject":"Science","q":"Ilang planeta sa solar system?","options":["7","8","9","10"],"answer":1},
+    {"subject":"Math","q":"Square root ng 64?","options":["6","7","8","9"],"answer":2},
+    {"subject":"English","q":"Plural of 'child'?","options":["Childs","Children","Childes","Child"],"answer":1},
+    {"subject":"AP","q":"Saan matatagpuan ang Banaue Rice Terraces?","options":["Ifugao","Benguet","Laguna","Abra"],"answer":0},
+    {"subject":"Values","q":"Ano ang dapat gawin kapag natalo sa laro?","options":["Magalit","Magpatawad","Sumigaw","Umalis"],"answer":1},
+    {"subject":"Science","q":"Anong proseso ang ginagawa ng halaman para mag-produce ng pagkain?","options":["Photosynthesis","Digestion","Respiration","Transpiration"],"answer":0},
+    {"subject":"Filipino","q":"Ano ang kabaligtaran ng 'maaga'?","options":["Gabi","Huli","Tanghali","Agahan"],"answer":1},
+    {"subject":"Math","q":"15 + 9 = ?","options":["23","24","25","26"],"answer":1},
+    {"subject":"English","q":"Fill: The cat ___ on the mat.","options":["sit","sat","set","sits"],"answer":1},
+    {"subject":"AP","q":"Sino ang unang Pangulo ng Pilipinas?","options":["Manuel Quezon","Emilio Aguinaldo","Ferdinand Marcos","Sergio Osmeña"],"answer":1},
+    {"subject":"MAPEH","q":"Alin ang instrumento ng hangin?","options":["Guitar","Trumpet","Drum","Piano"],"answer":1},
+    {"subject":"Science","q":"Ano ang ginagamit para sukatin ang temperatura?","options":["Barometer","Thermometer","Ruler","Scale"],"answer":1},
+    {"subject":"Math","q":"10% ng 200?","options":["10","15","20","25"],"answer":2},
+    {"subject":"English","q":"Antonym of 'big'?","options":["Small","Tall","Huge","Wide"],"answer":0},
+    {"subject":"Filipino","q":"Ano ang salawikain na 'Nasa Diyos ang awa, nasa tao ang gawa' ibig sabihin?","options":["Umasa lang sa Diyos","Kumilos habang nagtitiwala sa Diyos","Ikaw ang mag-iisa","Wala nang magagawa"],"answer":1},
+    {"subject":"Science","q":"Ano ang chemical symbol ng tubig?","options":["H2O","O2","CO2","HO"],"answer":0},
+    {"subject":"Math","q":"Ano ang 7 × 6?","options":["42","36","48","40"],"answer":0},
+    {"subject":"English","q":"Which is a verb? 'Run', 'Blue', 'Quick', 'Happy'","options":["Blue","Run","Quick","Happy"],"answer":1},
+    {"subject":"AP","q":"Ano ang kapital ng Pilipinas noong panahon ng Kastila?","options":["Manila","Cebu","Iloilo","Davao"],"answer":0},
+    {"subject":"Values","q":"Ano ang ibig sabihin ng 'respeto'?","options":["Paggalang","Pagtawa","Pag-iyak","Pagsisigaw"],"answer":0},
+    {"subject":"MAPEH","q":"Ano ang tawag sa sayaw na may mabilis na galaw?","options":["Waltz","Tango","Hip-hop","Lullaby"],"answer":2},
+    {"subject":"Science","q":"Ano ang pinakamalaking organ sa katawan ng tao?","options":["Atay","Puso","Balat","Baga"],"answer":2},
+    {"subject":"Filipino","q":"Ano ang ibig sabihin ng 'mapagbigay'?","options":["Mahiyaing tao","Madamot","Mapagmalasakit","Mapagbigay"],"answer":3},
+    {"subject":"Math","q":"Ano ang value ng pi (approx)?","options":["2.14","3.14","4.14","5.14"],"answer":1},
+    {"subject":"English","q":"Choose the correct article: ___ apple","options":["A","An","The","No article"],"answer":1},
+    {"subject":"AP","q":"Sino ang sumulat ng 'Noli Me Tangere'?","options":["Jose Rizal","Andres Bonifacio","Emilio Aguinaldo","Pedro Paterno"],"answer":0},
+    {"subject":"Values","q":"Ano ang dapat gawin kung may nakakita ng aksidente?","options":["Lumabas at tumingin lang","Tumulong at maghanap ng matatabangan","Tumakbo palayo","Hindi gawin ang anuman"],"answer":1},
+    {"subject":"MAPEH","q":"Ano ang tamang nutrisyon para sa malusog na katawan?","options":["Sobrang matatamis","Balanced diet","Walang pagkain","Sobrang asin"],"answer":1},
+    {"subject":"Science","q":"Anong gas ang kailangan ng tao para huminga?","options":["Nitrogen","Oxygen","Carbon dioxide","Helium"],"answer":1},
+    {"subject":"Filipino","q":"Ano ang bahagi ng pananalita ang 'kumain'?","options":["Pang-uri","Pandiwa","Pang-abay","Pangngalan"],"answer":1},
+    {"subject":"Math","q":"Ano ang 100 ÷ 4?","options":["24","25","20","30"],"answer":1},
+    {"subject":"English","q":"Which is an adjective? 'Blue', 'Run', 'Eat', 'Smile'","options":["Run","Blue","Eat","Smile"],"answer":1},
+    {"subject":"AP","q":"Anong taon idineklara ang Araw ng Kalayaan ng Pilipinas (1898)?","options":["1896","1898","1901","1946"],"answer":1},
+    {"subject":"Values","q":"Ano ang tawag sa pagiging matapat?","options":["Kabutihan","Katapatan","Kahinaan","Katarungan"],"answer":1},
+    {"subject":"MAPEH","q":"Anong sport ang gumagamit ng bola at hoop?","options":["Volleyball","Basketball","Baseball","Tennis"],"answer":1},
+    {"subject":"Science","q":"Ano ang state of matter ng bato?","options":["Solid","Liquid","Gas","Plasma"],"answer":0},
+    {"subject":"Filipino","q":"Ano ang salitang-ugat ng 'nakakatuwa'?","options":["tuwa","katuwa","nakaa","katu"],"answer":0},
+    {"subject":"Math","q":"Ano ang next number sa sequence 2,4,6,8,...?","options":["9","10","11","12"],"answer":1},
+    {"subject":"English","q":"Choose the correct past tense of 'go'","options":["Goed","Went","Gone","Go"],"answer":1},
+    {"subject":"AP","q":"Sino ang kilalang 'Ina ng Biak-na-Bato'?","options":["Gregoria de Jesus","Agueda","Melchora Aquino","Gabriela Silang"],"answer":0},
+    {"subject":"Values","q":"Paano ipinapakita ang pangangalaga sa kapaligiran?","options":["Pagtapon ng basura sa paligid","Pag-recycle","Pagsunog ng basura","Pag-iwan ng basura"],"answer":1},
+    {"subject":"MAPEH","q":"Anong tugtog ang ginagamit sa musika?","options":["Tempo","Pitch","Note","Scale"],"answer":0},
+    {"subject":"Science","q":"Anong elemento ang may chemical symbol 'O'?","options":["Gold","Oxygen","Sodium","Calcium"],"answer":1},
+    {"subject":"Filipino","q":"Ano ang ibig sabihin ng 'masigasig'?","options":["Tamlay","Masipag","Alanganin","Matamlay"],"answer":1},
+    {"subject":"Math","q":"Ano ang product ng 9 at 9?","options":["81","72","90","99"],"answer":0},
+    {"subject":"English","q":"Which sentence is correct? 'She don't like' or 'She doesn't like'","options":["She don't like","She doesn't like","She not like","She isn't like"],"answer":1},
+    {"subject":"AP","q":"Ano ang tawag sa batas na nagtatakda ng pambansang wika?","options":["Batas Rizal","Batas Komonwelt Blg. 184","Batas 404","Batas Rizal"],"answer":1},
+    {"subject":"Values","q":"Ano ang ibig sabihin ng 'pakikisama'?","options":["Pagkakaibigan at pakikipagkapwa","Pag-iisa","Pagtatalo","Pagpipigil"],"answer":0},
+    {"subject":"MAPEH","q":"Alin ang singing voice type?","options":["Soprano","Alto","Tenor","All of the above"],"answer":3},
+    {"subject":"Science","q":"Ano ang tawag sa sentro ng atom?","options":["Electron","Nucleus","Proton","Neutron"],"answer":1},
+    {"subject":"Filipino","q":"Ano ang wastong baybay ng salita: 'Eksperimento' o 'Experimento'?","options":["Eksperimento","Experimento","Eksperiminto","Exparimento"],"answer":0},
+    {"subject":"Math","q":"Ano ang value ng 5²?","options":["10","15","25","20"],"answer":2},
+    {"subject":"English","q":"Which is a conjunction? 'And', 'Quick', 'Blue', 'Run'","options":["Quick","And","Blue","Run"],"answer":1},
+    {"subject":"AP","q":"Ano ang tawag sa pambansang sagisag?","options":["Pambansang awit","Pambansang sagisag","Pambansang hayop","Pambansang prutas"],"answer":1},
+    {"subject":"Values","q":"Ano ang dapat gawin bago magbigay ng opinyon?","options":["Magbasa muna at mag-isip","Sumigaw lang","Maniwala agad","Manood ng TV"],"answer":0},
+    {"subject":"MAPEH","q":"Ano ang ibig sabihin ng MAPEH?","options":["Music, Arts, PE, Health","Math, Arts, PE, Health","Music, Algebra, PE, Health","Music, Arts, Physics, Health"],"answer":0},
+    {"subject":"Science","q":"Alin ang hindi nabubulok?","options":["Basurang papel","Plastik","Pagkain","Dahon"],"answer":1},
+    {"subject":"Filipino","q":"Ano ang 'pangngalan'?","options":["Salitang naglalarawan","Salitang nagpapakita ng kilos","Pangalan ng tao, bagay o lugar","Pang-uring panlapi"],"answer":2},
+    {"subject":"Math","q":"Ano ang average ng 10 at 20?","options":["12","15","18","20"],"answer":1},
+    {"subject":"English","q":"Choose the correct: 'He is taller ___ me.'","options":["then","than","that","to"],"answer":1},
+    {"subject":"AP","q":"Aling dokumento ang nagtatag ng moderno at malayang Pilipinas noong 1946?","options":["Treaty of Paris","Japanese Surrender","Commonwealth Act","Philippine Independence"],"answer":0},
+    {"subject":"Values","q":"Ano ang tawag sa paggalang sa pribadong ari-arian?","options":["Pagnanakaw","Pnagtawag","Respeto","Pagnanais"],"answer":2},
+    {"subject":"MAPEH","q":"Ano ang rhythm sa musika?","options":["Melody","Beat","Harmony","Note"],"answer":1},
+    {"subject":"Science","q":"Ano ang tawag sa pagbabago ng likido patungong gas?","options":["Condensation","Evaporation","Freezing","Melting"],"answer":1},
+    {"subject":"Filipino","q":"Ano ang salitang 'maganda' sa English?","options":["Beautiful","Ugly","Fast","Slow"],"answer":0},
+    {"subject":"Math","q":"Ano ang 0 divided by 5?","options":["0","5","Undefined","Infinity"],"answer":0},
+    {"subject":"English","q":"Which is a preposition? 'On', 'Run', 'Happy', 'Sing'","options":["Run","On","Happy","Sing"],"answer":1},
+    {"subject":"AP","q":"Ano ang tawag sa lugar ng mga sinaunang pamayanan sa Pilipinas?","options":["Archaeological site","Shopping mall","Hospital","School"],"answer":0},
+    {"subject":"Values","q":"Ano ang dapat gawin kapag napansin kang bullying?","options":["Sumali","Manigaw","I-report at tumulong","Tumawa"],"answer":2},
+    {"subject":"MAPEH","q":"Aling palakasan ang gumagamit ng racket?","options":["Basketball","Tennis","Football","Swimming"],"answer":1},
+    {"subject":"Science","q":"Alin ang fuel para sa kotse?","options":["Kuryente lamang","Gasoline","Tubig","Hangin"],"answer":1},
+    {"subject":"Filipino","q":"Ano ang ibig sabihin ng 'maawain'?","options":["Mabait at maalala sa iba","Mabagsik","Mabilis","Malakas"],"answer":0},
+    {"subject":"Math","q":"Ano ang binary ng decimal 2?","options":["10","11","01","00"],"answer":0},
+    {"subject":"English","q":"Choose correct plural: 'Box' -> ?","options":["Boxs","Boxes","Boxies","Boxen"],"answer":1},
+    {"subject":"AP","q":"Sino ang sumulat ng 'El Filibusterismo'?","options":["Jose Rizal","Andres Bonifacio","Marcelo H del Pilar","Graciano Lopez Jaena"],"answer":0},
+    {"subject":"Values","q":"Ano ang tawag sa pagiging matiyaga?","options":["Kapangitan","Pagpapabaya","Pagtitiyaga","Kasinungalingan"],"answer":2},
+    {"subject":"MAPEH","q":"Ano ang tawag sa musical notation?","options":["Score","Picture","Script","Letter"],"answer":0},
+    {"subject":"Science","q":"Anong planet ang kilala bilang Red Planet?","options":["Venus","Mars","Jupiter","Mercury"],"answer":1},
+    {"subject":"Filipino","q":"Ano ang pagtawag sa 'guro' sa English?","options":["Student","Teacher","Leader","Nurse"],"answer":1},
+    {"subject":"Math","q":"Ano ang next prime number after 7?","options":["9","10","11","13"],"answer":2},
+    {"subject":"English","q":"Which word is an adverb? 'Quickly', 'Quick', 'Quickness', 'Quicker'","options":["Quickly","Quick","Quickness","Quicker"],"answer":0},
+    {"subject":"AP","q":"Ano ang pinakamahabang ilog sa Pilipinas?","options":["Cagayan River","Pasig River","Agusan River","Pampanga River"],"answer":0},
+    {"subject":"Values","q":"Ano ang pinapakita kapag tumulong ka sa kapwa?","options":["Kasarapan","Pagmamalasakit","Kakulangan","Kapanglawan"],"answer":1},
+    {"subject":"MAPEH","q":"Anong uri ng sining ang painting?","options":["Visual Art","Performance","Music","Dance"],"answer":0},
+    {"subject":"Science","q":"Alin ang pinakamalaking planeta?","options":["Earth","Jupiter","Saturn","Neptune"],"answer":1},
+    {"subject":"Filipino","q":"Ano ang salitang-ugat ng 'kumakain'?","options":["kain","kumain","kaka","kan"],"answer":0},
+    {"subject":"Math","q":"Ano ang 3³?","options":["6","9","27","18"],"answer":2},
+    {"subject":"English","q":"Choose the correct form: 'They ____ been here.'","options":["have","has","had","having"],"answer":0},
+    {"subject":"AP","q":"Sino ang kilalang bayani na si Gat Andres Bonifacio?","options":["Ama ng Katipunan","Ama ng Republika","Ama ng Lahat","Ama ng mga Bayani"],"answer":0},
+    {"subject":"Values","q":"Ano ang ibig sabihin ng 'integrity'?","options":["Katapatan","Kawalanghiyaan","Kawalangbisa","Kalinisan"],"answer":0},
+    {"subject":"MAPEH","q":"Ano ang ginagamit sa paggawa ng musika?","options":["Paint","Instrument","Book","Spoon"],"answer":1},
+    {"subject":"Science","q":"Ano ang tawag sa proseso ng pagbuo ng ulap?","options":["Evaporation","Condensation","Sublimation","Precipitation"],"answer":1},
+    {"subject":"Filipino","q":"Ano ang tawag sa maikling kuwentong pambata?","options":["Alamat","Awit","Kuwento","Tula"],"answer":2},
+    {"subject":"Math","q":"Ano ang 50% ng 80?","options":["20","30","40","50"],"answer":2},
+    {"subject":"English","q":"Which is correct: 'Who's' or 'Whose' for possession?","options":["Who's","Whose","Both","Neither"],"answer":1},
+    {"subject":"AP","q":"Anong kontinente matatagpuan ang Pilipinas?","options":["Africa","Asia","Europe","Australia"],"answer":1},
+    {"subject":"Values","q":"Ano ang dapat gawin bago magsalita ng opinyon?","options":["Mag-isip muna","Sumigaw agad","Maniwala agad","Manood muna"],"answer":0}
+  ];
+
+  // ---------- APP STATE ----------
+  const AUTO_KEY = 'BLH_quiz_auto_v1';
+  const LOCAL_SCORES = 'BLH_quiz_local_scores_v1';
+  const QUEUE_KEY = 'BLH_quiz_queue_v1';
+  const TIME_PER_Q = 10;
+
+  let playerName='', playerBarangay='Not set', playerCoords=null;
+  let quizData=[], currentIndex=0, score=0, timer=null, timeLeft=TIME_PER_Q;
+
+  // ---------- ELEMENTS ----------
+  const nameInput = document.getElementById('playerName');
+  const saveNameBtn = document.getElementById('saveNameBtn');
+  const detectBtn = document.getElementById('detectBtn');
+  const destSelect = document.getElementById('destination');
+  const chosenLoc = document.getElementById('chosenLoc');
+  const startBtn = document.getElementById('startBtn');
+  const viewLeader = document.getElementById('viewLeader');
+  const nextBtn = document.getElementById('nextBtn');
+  const submitBtn = document.getElementById('submitBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const shareBtn = document.getElementById('shareBtn');
+  const qrBtn = document.getElementById('qrBtn');
+  const qrPanel = document.getElementById('qrPanel');
+  const qrClose = document.getElementById('qrClose');
+  const qrCanvas = document.getElementById('qrCanvas');
+  const qrLabel = document.getElementById('qrLabel');
+  const quizDiv = document.getElementById('quiz');
+  const progressDiv = document.getElementById('progress');
+  const resultDiv = document.getElementById('result');
+  const lbBody = document.getElementById('leaderboard-body');
+  const clearLocalBtn = document.getElementById('clearLocal');
+  const exportCsvBtn = document.getElementById('exportCsv');
+  const banner = document.getElementById('locationBanner');
+  const bannerText = document.getElementById('bannerText');
+
+  // ---------- HELPERS ----------
+  function escapeHtml(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function pickRandom(arr,n){ const copy=arr.slice(); for(let i=copy.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [copy[i],copy[j]]=[copy[j],copy[i]];} return copy.slice(0,n); }
+  function friendlyFormat(iso){ try{ const d=new Date(iso); const opts={year:'numeric',month:'short',day:'numeric'}; return d.toLocaleDateString(undefined,opts)+' – '+d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}); }catch(e){return iso;} }
+
+  const blhList = Array.from(destSelect.options).slice(1).map(o=>({name:o.text, coords:o.value.split(',').map(x=>parseFloat(x))}));
+
+  // ---------- LOCAL LOAD ----------
+  function loadAuto(){
+    try{
+      const raw = localStorage.getItem(AUTO_KEY);
+      if(!raw) return;
+      const obj = JSON.parse(raw);
+      if(obj.name){ playerName=obj.name; nameInput.value=playerName; saveNameBtn.innerText='Saved'; saveNameBtn.disabled=true; nameInput.disabled=true; startBtn.disabled=false; }
+      if(obj.barangay){ playerBarangay=obj.barangay; playerCoords=obj.coords; chosenLoc.innerText=playerBarangay; destSelect.value = playerCoords? playerCoords[0]+','+playerCoords[1] : ''; bannerText.innerText = playerBarangay + ' (Barangay Learning Hub)'; banner.style.display = 'block'; }
+    }catch(e){}
+  }
+  function saveAuto(){ try{ const p={name:playerName, barangay:playerBarangay, coords:playerCoords}; localStorage.setItem(AUTO_KEY, JSON.stringify(p)); }catch(e){} }
+
+  // ---------- FIRESTORE REALTIME ----------
+  // Listen to top 10 scores (score desc)
+  function listenToLeaderboard(){
+    try{
+      const q = query(collection(db, "leaderboard"), orderBy("score", "desc"), limit(10));
+      onSnapshot(q, (snapshot) => {
+        lbBody.innerHTML = "";
+        let idx = 0;
+        snapshot.forEach((docSnap) => {
+          idx++;
+          const data = docSnap.data();
+          const timeText = data.timestamp && data.timestamp.toDate ? data.timestamp.toDate().toLocaleString() : '-';
+          const tr = document.createElement('tr');
+          const rank = document.createElement('td'); rank.className='rank';
+          rank.innerHTML = idx===1? '🥇' : idx===2? '🥈' : idx===3? '🥉' : idx;
+          const nameCell = document.createElement('td'); nameCell.className='namecell';
+          nameCell.innerHTML = '<div style="font-weight:800">'+escapeHtml(data.name)+'</div><div style="font-size:12px;color:var(--muted)">'+timeText+'</div>';
+          const barangayCell = document.createElement('td'); barangayCell.className='barangay'; barangayCell.textContent = data.barangay || 'Not set';
+          const scoreCell = document.createElement('td'); scoreCell.className='scorecell'; scoreCell.innerHTML = '<div class="score-badge">'+data.score+'/10</div>';
+          tr.appendChild(rank); tr.appendChild(nameCell); tr.appendChild(barangayCell); tr.appendChild(scoreCell);
+          lbBody.appendChild(tr);
+        });
+      });
+    }catch(e){ console.warn('Listener error', e); }
+  }
+
+  async function saveResultToFirestore(name, barangay, scoreVal){
+    try{
+      await addDoc(collection(db, "leaderboard"), {
+        name: name,
+        barangay: barangay,
+        score: scoreVal,
+        timestamp: serverTimestamp()
+      });
+      console.log('Saved to Firestore');
+    }catch(err){
+      console.error('Firestore save error', err);
+    }
+  }
+
+  // ---------- APP ACTIONS ----------
+  function onSaveName(){
+    const v = (nameInput.value||'').trim();
+    if(!v){ alert('Please enter your name'); nameInput.focus(); return; }
+    if(!playerBarangay || playerBarangay==='Not set'){ alert('Select BLH location or allow GPS'); return; }
+    playerName = v;
+    saveNameBtn.innerText='Saved';
+    saveNameBtn.disabled=true;
+    nameInput.disabled=true;
+    saveAuto();
+    startBtn.disabled=false;
+    bannerText.innerText = playerBarangay + ' (Barangay Learning Hub)';
+    banner.style.display='block';
+  }
+
+  function onDetect(){
+    if(!navigator.geolocation){ alert('Geolocation not supported'); return; }
+    detectBtn.disabled=true; detectBtn.innerText='Detecting...';
+    navigator.geolocation.getCurrentPosition(pos=>{
+      const lat = pos.coords.latitude, lng = pos.coords.longitude;
+      playerCoords=[lat,lng];
+      let best={d:Infinity,name:'',coords:null};
+      blhList.forEach(b=>{
+        const R=6371;
+        const dLat=(b.coords[0]-lat)*Math.PI/180;
+        const dLon=(b.coords[1]-lng)*Math.PI/180;
+        const a=Math.sin(dLat/2)**2 + Math.cos(lat*Math.PI/180)*Math.cos(b.coords[0]*Math.PI/180)*Math.sin(dLon/2)**2;
+        const c=2*Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+        const d=R*c;
+        if(d<best.d){ best={d:d,name:b.name,coords:b.coords}; }
+      });
+      if(best.name){
+        playerBarangay = best.name;
+        destSelect.value = best.coords[0]+','+best.coords[1];
+        chosenLoc.innerText = playerBarangay + ' (approx '+best.d.toFixed(2)+' km)';
+      }
+      detectBtn.disabled=false; detectBtn.innerText='Auto-detect via GPS'; saveAuto();
+    }, err=>{
+      alert('Unable to detect location. Allow GPS or choose manually.');
+      detectBtn.disabled=false; detectBtn.innerText='Auto-detect via GPS';
+    }, {timeout:8000});
+  }
+
+  function onManualSelect(){
+    const v = destSelect.value;
+    if(!v){ playerBarangay='Not set'; playerCoords=null; chosenLoc.innerText=''; return; }
+    playerCoords = v.split(',').map(x=>parseFloat(x.trim()));
+    playerBarangay = destSelect.options[destSelect.selectedIndex].text;
+    chosenLoc.innerText = playerBarangay;
+    saveAuto();
+  }
+
+  function startQuiz(){
+    if(!playerName){ alert('Save your name first'); return; }
+    if(!playerBarangay || playerBarangay==='Not set'){ alert('Select BLH location'); return; }
+    quizData = pickRandom(QUESTION_POOL,10);
+    currentIndex = 0; score=0;
+    resultDiv.style.display='none';
+    startBtn.style.display='none';
+    nextBtn.style.display='inline-block';
+    submitBtn.style.display='inline-block';
+    renderQuestion();
+    bannerText.innerText = playerBarangay + ' (Barangay Learning Hub)';
+    banner.style.display='block';
+  }
+
+  function renderQuestion(){
+    const item = quizData[currentIndex];
+    quizDiv.innerHTML='';
+    const div = document.createElement('div'); div.className='q';
+    div.innerHTML = '<div style="font-size:13px;color:var(--muted)">'+escapeHtml(item.subject)+'</div><h3 style="margin:6px 0 8px">Q'+(currentIndex+1)+'. '+escapeHtml(item.q)+'</h3>';
+    const opts = document.createElement('div');
+    item.options.forEach((opt,j)=>{
+      const lab = document.createElement('label'); lab.className='option';
+      lab.innerHTML = '<input type="radio" name="q'+currentIndex+'" value="'+j+'"> <strong>'+String.fromCharCode(65+j)+'.</strong> '+escapeHtml(opt);
+      opts.appendChild(lab);
+    });
+    div.appendChild(opts);
+    const tdiv = document.createElement('div'); tdiv.className='timer'; tdiv.id='timerDisplay'; tdiv.style.marginTop='8px'; tdiv.innerText='Time: '+TIME_PER_Q+'s';
+    div.appendChild(tdiv);
+    quizDiv.appendChild(div);
+    progressDiv.innerText = playerName + ', Question '+(currentIndex+1)+' of '+quizData.length;
+    timeLeft = TIME_PER_Q; updateTimer();
+    clearInterval(timer);
+    timer = setInterval(()=>{
+      timeLeft--; updateTimer();
+      if(timeLeft<=0){ clearInterval(timer); advance(null); }
+    },1000);
+  }
+
+  function updateTimer(){ const el = document.getElementById('timerDisplay'); if(el) el.innerText = 'Time: '+timeLeft+'s'; }
+
+  function advance(chosen){
+    const item = quizData[currentIndex];
+    clearInterval(timer);
+    if(chosen !== null && chosen === item.answer) score++;
+    const opts = document.getElementsByName('q'+currentIndex);
+    for(let i=0;i<opts.length;i++) opts[i].disabled=true;
+    setTimeout(()=>{ currentIndex++; if(currentIndex < quizData.length) renderQuestion(); else finishQuiz(); },700);
+  }
+
+  function onNext(){
+    const opts=document.getElementsByName('q'+currentIndex);
+    let chosen=null;
+    for(let i=0;i<opts.length;i++) if(opts[i].checked){ chosen = Number(opts[i].value); break; }
+    advance(chosen);
+  }
+
+  function onSubmitEarly(){
+    const opts=document.getElementsByName('q'+currentIndex);
+    let chosen=null;
+    for(let i=0;i<opts.length;i++) if(opts[i].checked){ chosen = Number(opts[i].value); break; }
+    if(chosen !== null && chosen === quizData[currentIndex].answer) score++;
+    clearInterval(timer); finishQuiz();
+  }
+
+  // FULL RESET
+  function fullResetAll(){
+    if(!confirm('Reset everything to default and start over?')) return;
+    try{ localStorage.removeItem(AUTO_KEY); localStorage.removeItem(LOCAL_SCORES); localStorage.removeItem(QUEUE_KEY); }catch(e){}
+    playerName=''; playerBarangay='Not set'; playerCoords=null; quizData=[]; currentIndex=0; score=0; timeLeft=TIME_PER_Q;
+    nameInput.disabled=false; nameInput.value=''; saveNameBtn.disabled=false; saveNameBtn.innerText='Save Name';
+    destSelect.value=''; chosenLoc.innerText=''; banner.style.display='none';
+    quizDiv.innerHTML=''; progressDiv.innerText=''; resultDiv.style.display='none';
+    nextBtn.style.display='none'; submitBtn.style.display='none'; shareBtn.style.display='none';
+    startBtn.style.display='inline-block'; startBtn.disabled=true;
+    lbBody.innerHTML='';
+    alert('All data cleared — ready to start fresh.');
+  }
+  function onReset(){ fullResetAll(); }
+
+  function finishQuiz(){
+    clearInterval(timer); quizDiv.innerHTML=''; progressDiv.innerText=''; resultDiv.style.display='block';
+    const now = new Date(); const iso = now.toISOString();
+    resultDiv.innerHTML = '<h3>Nice work, '+escapeHtml(playerName)+'! Score: '+score+'/'+quizData.length+'</h3><p class="small">'+(score>=8? 'Great job!' : score>=5? 'Keep practicing!' : 'Try again.')+'</p><p class="small">Location: '+escapeHtml(playerBarangay)+'</p><p class="small">Time: '+friendlyFormat(iso)+'</p>';
+    const payload = {name:playerName, barangay:playerBarangay, score:score, timestamp:iso, coords:playerCoords||null};
+    // save locally for fallback
+    try{ const arr = JSON.parse(localStorage.getItem(LOCAL_SCORES)||'[]'); arr.unshift(payload); localStorage.setItem(LOCAL_SCORES, JSON.stringify(arr.slice(0,500))); }catch(e){}
+    // send to Firestore (real-time leaderboard)
+    saveResultToFirestore(playerName, playerBarangay, score);
+    shareBtn.style.display='inline-block';
+  }
+
+  function onShare(){
+    const shareText = encodeURIComponent('🎯 '+playerName+' scored '+score+'/10 on BLH Quiz Rumble!');
+    const url = encodeURIComponent(window.location.href);
+    window.open('https://www.facebook.com/sharer/sharer.php?u='+url+'&quote='+shareText,'fbshare','width=700,height=500');
+  }
+
+  function exportLocalCsv(){
+    try{
+      const arr = JSON.parse(localStorage.getItem(LOCAL_SCORES)||'[]');
+      if(!arr.length){ alert('No local scores'); return; }
+      const rows=[['Name','Barangay','Score','Timestamp','Lat','Lng']];
+      arr.forEach(r=> rows.push([r.name, r.barangay, r.score, r.timestamp, r.coords? r.coords[0]:'', r.coords? r.coords[1]:'']));
+      const csv = rows.map(r=> r.map(c=> '"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');
+      const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+      const u = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = u; a.download = 'blh_quiz_local_scores.csv'; a.click(); URL.revokeObjectURL(u);
+    }catch(e){ alert('Export failed'); }
+  }
+
+  function clearLocal(){ if(confirm('Clear local saved scores?')){ localStorage.removeItem(LOCAL_SCORES); alert('Local scores cleared.'); } }
+
+  // QR generation (Google Chart API)
+  function generateQRCode(text, canvas){
+    try{
+      const url = 'https://chart.googleapis.com/chart?cht=qr&chs=300x300&chl=' + encodeURIComponent(text);
+      const img = new Image();
+      img.crossOrigin='anonymous';
+      img.onload = function(){ const ctx = canvas.getContext('2d'); ctx.clearRect(0,0,canvas.width,canvas.height); ctx.drawImage(img,0,0,canvas.width,canvas.height); };
+      img.onerror = function(){ const ctx = canvas.getContext('2d'); ctx.fillStyle='#f3f4f6'; ctx.fillRect(0,0,canvas.width,canvas.height); ctx.fillStyle='#374151'; ctx.textAlign='center'; ctx.fillText('QR', canvas.width/2, canvas.height/2); };
+      img.src = url;
+    }catch(e){}
+  }
+
+  // Bind UI
+  function bind(){
+    document.getElementById('saveNameBtn').addEventListener('click', onSaveName);
+    document.getElementById('detectBtn').addEventListener('click', onDetect);
+    destSelect.addEventListener('change', onManualSelect);
+    startBtn.addEventListener('click', startQuiz);
+    viewLeader.addEventListener('click', ()=>{ document.getElementById('leaderboardSection').scrollIntoView({behavior:'smooth'}); });
+    nextBtn.addEventListener('click', onNext);
+    submitBtn.addEventListener('click', onSubmitEarly);
+    resetBtn.addEventListener('click', onReset);
+    shareBtn.addEventListener('click', onShare);
+    clearLocalBtn.addEventListener('click', clearLocal);
+    exportCsvBtn.addEventListener('click', exportLocalCsv);
+
+    // QR interactions
+    const qrFloating = document.querySelector('.qr-floating');
+    qrFloating.addEventListener('mouseenter', ()=>{ qrLabel.style.display='flex'; });
+    qrFloating.addEventListener('mouseleave', ()=>{ qrLabel.style.display='none'; });
+    document.getElementById('qrBtn').addEventListener('click', openQrPanel);
+    document.getElementById('qrClose').addEventListener('click', closeQrPanel);
+    // mobile tap
+    document.getElementById('qrBtn').addEventListener('touchstart', openQrPanel);
+  }
+
+  function openQrPanel(){
+    qrPanel.style.display='block'; qrPanel.setAttribute('aria-hidden','false');
+    generateQRCode(window.location.href, qrCanvas);
+  }
+  function closeQrPanel(){ qrPanel.style.display='none'; qrPanel.setAttribute('aria-hidden','true'); }
+
+  // Init
+  loadAuto();
+  bind();
+  listenToLeaderboard();
+</script>
+
+</body>
+</html>
+
